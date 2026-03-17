@@ -4,6 +4,7 @@ import com.bridgelabz.hellospringapp.model.User;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
@@ -38,5 +39,12 @@ public class HelloRestController {
     @PostMapping("/post")
     public String sayHelloPost(@RequestBody User user) {
         return "Hello " + user.getFirstName() + " " + user.getLastName() + "!";
+    }
+
+    // UC5: curl -X PUT localhost:8080/hello/put/Mark/?lastName=Taylor -w "\n"
+    @PutMapping("/put/{firstName}")
+    public String sayHelloPut(@PathVariable String firstName,
+                               @RequestParam(value = "lastName") String lastName) {
+        return "Hello " + firstName + " " + lastName + "!";
     }
 }
